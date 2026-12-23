@@ -1,7 +1,18 @@
 {
   "addons": {
     "cloudflare-access-token@loneconspirator.github.io": {
-      "updates": []
+      "updates": [
+        {
+          "version": "1.0.0",
+          "update_link": "https://github.com/loneconspirator/firefox-cloudflare-access-token/releases/download/v1.0.0/access-token-1.0.0.xpi",
+          "update_hash": "sha256:b488d684b128c7644b183e506fe0815a9079f9874406dd787384af755d5b0dbd",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
     }
   }
 }
