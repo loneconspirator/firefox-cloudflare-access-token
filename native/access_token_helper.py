@@ -161,7 +161,7 @@ def sync(assume_yes=False):
         cloudflare(config, "POST", f"/apps/{app_id}/policies", {
             "name": config["token_name"], "decision": "non_identity", "include": [include]})
         ready.append(domain)
-    config["sites"] = sorted(ready)
+    config["sites"] = config.get("fixed_sites") or sorted(ready)
     save_config(config)
 
 
@@ -174,6 +174,8 @@ def setup(args):
         config["zones"] = args.zone
     if args.exclude:
         config["exclude"] = args.exclude
+    if args.site:
+        config["fixed_sites"] = args.site
     if args.api_token_command:
         config["api_token_command"] = args.api_token_command
     if not config.get("account_id") or not config.get("zones"):
@@ -227,6 +229,9 @@ def main():
             sub.add_argument("--account", help="Cloudflare account ID")
             sub.add_argument("--zone", action="append", help="domain to cover; repeatable")
             sub.add_argument("--exclude", action="append", help="hostname to leave alone; repeatable")
+            sub.add_argument("--site", action="append",
+                             help="where to send the token, such as '*.example.com', instead of "
+                                  "listing each application; repeatable")
             sub.add_argument("--token-name", default="firefox")
             sub.add_argument("--api-token-command",
                              help="shell command that prints the API token, instead of the Keychain")

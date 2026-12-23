@@ -48,6 +48,8 @@ native/access_token_helper.py setup --account ACCOUNT_ID --zone example.com
 
 It asks for an API token that can edit Access service tokens and Access applications and policies, lists the applications it will change, and asks before changing them. Then choose the helper in the extension's settings. After adding an Access application, run `native/access_token_helper.py sync` and open the popup. If you move this folder, run `setup` again.
 
+By default the token goes only to the applications found. To allow a whole domain once instead, add `--site '*.example.com'` to `setup`. New applications then need only `sync`, but every subdomain receives the token, including ones not behind Access.
+
 ## Development
 
 ```sh
