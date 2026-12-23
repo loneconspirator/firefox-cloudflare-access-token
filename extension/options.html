@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cloudflare Access token settings</title>
+<link rel="stylesheet" href="style.css">
+<body class="options">
+<h1>Cloudflare Access token</h1>
+<form id="form" autocomplete="off">
+  <fieldset>
+    <legend>Where the token is kept</legend>
+    <label class="choice"><input type="radio" name="mode" value="standalone" checked> In this extension</label>
+    <small>Encrypted with a password you choose. You enter it once each time Firefox starts, and a password manager can fill it in.</small>
+    <label class="choice"><input type="radio" name="mode" value="helper"> In the macOS Keychain, through the helper</label>
+    <small>Needs the helper script from the project page. It supplies the token and the site list.</small>
+  </fieldset>
+
+  <p id="locked" hidden>The saved token is locked. <button type="button" id="unlock">Unlock to edit</button></p>
+
+  <div id="standalone">
+    <fieldset>
+      <legend>Service token</legend>
+      <small>Create one in Cloudflare Zero Trust under Access, then add a policy with the action Service Auth to each application.</small>
+      <label>Client ID <input id="clientId" required spellcheck="false" placeholder="….access"></label>
+      <label>Client secret <input id="clientSecret" type="password" autocomplete="new-password"></label>
+      <label>Sites, one per line
+        <textarea id="sites" rows="4" required spellcheck="false" placeholder="app.example.com&#10;*.example.net&#10;example.org/admin"></textarea></label>
+      <small>The token is sent only to these sites, over HTTPS. List only sites you control.</small>
+    </fieldset>
+    <fieldset>
+      <legend>One-click rotation (optional)</legend>
+      <small>Needs a Cloudflare API token that can edit Access service tokens. It can rotate every service token in the account, so skip this if you would rather rotate by hand.</small>
+      <label>Account ID <input id="accountId" spellcheck="false" pattern="\s*[0-9a-fA-F]{32}\s*" title="32 hexadecimal characters"></label>
+      <label>API token <input id="apiToken" type="password" autocomplete="new-password"></label>
+      <label class="choice" id="forgetRow" hidden><input type="checkbox" id="forgetApi" style="width:auto"> Remove the saved API token</label>
+    </fieldset>
+  </div>
+
+  <button type="submit" id="save">Save</button>
+  <button type="button" id="changePassword" hidden>Change password</button>
+  <button type="button" id="erase" hidden>Erase saved token</button>
+  <button type="button" id="allow" hidden></button>
+  <p id="message" class="message" role="status"></p>
+</form>
+<script src="sites.js"></script>
+<script src="unlock-url.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

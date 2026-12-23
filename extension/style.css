@@ -1,0 +1,23 @@
+:root { color-scheme: light dark; }
+body { font: 14px/1.45 system-ui; margin: 0; }
+button, input, textarea { font: inherit; }
+button { padding: 7px 14px; }
+[hidden] { display: none !important; }
+.message { overflow-wrap: anywhere; }
+.message:empty { display: none; }
+
+body.popup { font-size: 13px; width: 260px; padding: 14px; }
+.popup dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; }
+.popup dt { opacity: .7; }
+.popup dd { margin: 0; text-align: right; }
+.popup button { width: 100%; margin-bottom: 8px; }
+.popup input { box-sizing: border-box; width: 100%; padding: 7px; margin-bottom: 8px; }
+.popup p { margin: 0 0 8px; }
+
+body.options { max-width: 600px; margin: 40px auto; padding: 0 20px; }
+.options fieldset { border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 6px; margin: 0 0 20px; padding: 14px 16px; }
+.options legend { font-weight: 600; padding: 0 6px; }
+.options label { display: block; margin-top: 12px; font-weight: 500; }
+.options label.choice { font-weight: 400; margin-top: 4px; }
+.options input:not([type=radio]), .options textarea { box-sizing: border-box; width: 100%; margin-top: 4px; padding: 7px; }
+.options small { display: block; opacity: .75; margin-top: 4px; }

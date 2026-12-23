@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "name": "Service Token Sign-in for Cloudflare Access",
+  "short_name": "Access Token",
+  "version": "1.0.0",
+  "description": "Skip the login page on your own sites behind Cloudflare Access by sending a service token, and rotate the token in one click.",
+  "homepage_url": "https://github.com/loneconspirator/firefox-cloudflare-access-token",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cloudflare-access-token@loneconspirator.github.io",
+      "strict_min_version": "140.0",
+      "update_url": "https://raw.githubusercontent.com/loneconspirator/firefox-cloudflare-access-token/main/updates.json",
+      "data_collection_permissions": {
+        "required": [
+          "authenticationInfo"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "webRequest",
+    "webRequestBlocking",
+    "https://loneconspirator.github.io/*"
+  ],
+  "optional_permissions": [
+    "nativeMessaging",
+    "*://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "sites.js",
+      "vault.js",
+      "unlock-url.js",
+      "unlock-page.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "Cloudflare Access token",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://loneconspirator.github.io/firefox-cloudflare-access-token/unlock*"
+      ],
+      "js": [
+        "unlock.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

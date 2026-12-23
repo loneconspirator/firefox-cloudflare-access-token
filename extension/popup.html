@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cloudflare Access token</title>
+<link rel="stylesheet" href="style.css">
+<body class="popup">
+<dl id="details" hidden>
+  <dt>Sites</dt><dd id="sites"></dd>
+  <dt>Last rotated</dt><dd id="rotated"></dd>
+  <dt>Expires</dt><dd id="expires"></dd>
+</dl>
+<form id="unlock" hidden>
+  <input id="password" type="password" required placeholder="Password" aria-label="Password">
+  <button type="submit">Unlock</button>
+  <button type="button" id="manager">Use a password manager</button>
+</form>
+<button id="allow" hidden></button>
+<button id="rotate" hidden>Rotate token</button>
+<p id="message" class="message" role="status"></p>
+<a id="settings" href="options.html">Settings</a> <a id="lock" href="#" hidden>Lock</a>
+<script src="unlock-url.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
