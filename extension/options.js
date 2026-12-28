@@ -9,6 +9,7 @@ function showMode() {
   const helper = form.mode.value === "helper";
   const locked = !helper && saved.locked;
   $("locked").hidden = !locked;
+  $("helper").hidden = !helper;
   $("standalone").hidden = helper || locked;
   for (const field of $("standalone").querySelectorAll("input, textarea")) field.disabled = helper || locked;
   $("save").hidden = locked;
@@ -33,6 +34,9 @@ async function render() {
 
 function show(reply) {
   missing = reply.ok ? reply.missing : [];
+  $("helperPath").textContent = reply.helperPath ?? "";
+  $("helperFound").hidden = !reply.helperPath;
+  $("helperMissing").hidden = Boolean(reply.helperPath);
   $("allow").hidden = !missing.length;
   $("allow").textContent = `Allow access to ${plural(missing.length)}`;
   if (!reply.ok) $("message").textContent = `Saved, but there is a problem: ${reply.error}`;

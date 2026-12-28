@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Service Token Sign-in for Cloudflare Access",
   "short_name": "Access Token",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Skip the login page on your own sites behind Cloudflare Access by sending a service token, and rotate the token in one click.",
   "homepage_url": "https://github.com/loneconspirator/firefox-cloudflare-access-token",
   "browser_specific_settings": {

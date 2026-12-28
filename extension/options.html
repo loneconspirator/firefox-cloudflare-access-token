@@ -15,6 +15,16 @@
     <small>Needs the helper script from the project page. It supplies the token and the site list.</small>
   </fieldset>
 
+  <fieldset id="helper" hidden>
+    <legend>Helper</legend>
+    <div id="helperFound" hidden>Running from <code id="helperPath"></code></div>
+    <div id="helperMissing">
+      Firefox looks for the helper's registration here:
+      <code>~/Library/Application Support/Mozilla/NativeMessagingHosts/cloudflare_access_token.json</code>
+      <small>Running <code>access_token_helper.py setup</code> creates that file and points it at the script. Run it again if you move the script. Get the script from the <a href="https://github.com/loneconspirator/firefox-cloudflare-access-token#keychain-helper-macos-optional">project page</a>.</small>
+    </div>
+  </fieldset>
+
   <p id="locked" hidden>The saved token is locked. <button type="button" id="unlock">Unlock to edit</button></p>
 
   <div id="standalone">

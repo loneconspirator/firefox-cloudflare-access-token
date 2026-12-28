@@ -20,7 +20,12 @@ const returnTo = new Map(); // tab id -> where to go after the unlock page
 
 async function askHelper(action) {
   if (!browser.runtime.sendNativeMessage) throw new Error("Allow the helper in settings first.");
-  const reply = await browser.runtime.sendNativeMessage(HELPER, { action });
+  let reply;
+  try {
+    reply = await browser.runtime.sendNativeMessage(HELPER, { action });
+  } catch (error) {
+    throw new Error(`Firefox could not start the helper (${error.message}).`);
+  }
   if (!reply.ok) throw new Error(reply.error);
   return {
     clientId: reply.client_id,
@@ -29,6 +34,7 @@ async function askHelper(action) {
     rotatedAt: reply.rotated_at,
     expiresAt: reply.expires_at,
     grace: reply.grace,
+    helperPath: reply.helper_path,
     canRotate: true,
   };
 }
@@ -220,8 +226,8 @@ async function missingOrigins(sites) {
 const OPTIONS_URL = browser.runtime.getURL("options.html");
 
 async function describe(creds) {
-  const { sites, rotatedAt, expiresAt, canRotate, grace } = creds;
-  return { sites, rotatedAt, expiresAt, canRotate, grace, missing: await missingOrigins(sites) };
+  const { sites, rotatedAt, expiresAt, canRotate, grace, helperPath } = creds;
+  return { sites, rotatedAt, expiresAt, canRotate, grace, helperPath, missing: await missingOrigins(sites) };
 }
 
 // Use the current settings now, and check the API token if there is one.

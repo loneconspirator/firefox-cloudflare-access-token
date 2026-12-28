@@ -112,7 +112,8 @@ def status():
 
 
 def credentials():
-    return {**status(), "client_id": load_config()["client_id"], "client_secret": keychain_read("client_secret")}
+    return {**status(), "client_id": load_config()["client_id"], "client_secret": keychain_read("client_secret"),
+            "helper_path": str(Path(__file__).resolve())}
 
 
 def rotate():
