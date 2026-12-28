@@ -11,6 +11,16 @@
               "strict_min_version": "140.0"
             }
           }
+        },
+        {
+          "version": "1.0.1",
+          "update_link": "https://github.com/loneconspirator/firefox-cloudflare-access-token/releases/download/v1.0.1/access-token-1.0.1.xpi",
+          "update_hash": "sha256:0f0aa29cffa3ea4e1fc56de1769870a0536cdc82fb553c0c88d4100216900461",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
         }
       ]
     }
